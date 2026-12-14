@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jadwal Kuliah - SIAKAD</title>
+
+    <link rel="stylesheet" href="style/jadwal.css">
+    <script src="js/jadwal.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Jadwal Kuliah</h1>
+        <p>Sistem Informasi Akademik Mahasiswa</p>
+    </header>
+
+    <main>
+
+        <!-- JUDUL HALAMAN -->
+        <section class="judul-halaman">
+            <h2>Jadwal Perkuliahan</h2>
+            <p>Semester Ganjil 2026/2027</p>
+        </section>
+
+        <!-- RINGKASAN -->
+        <section class="ringkasan">
+
+            <div class="kartu">
+                <h3>Total Mata Kuliah</h3>
+                <p id="total-matkul">0</p>
+            </div>
+
+            <div class="kartu">
+                <h3>Total SKS</h3>
+                <p id="total-sks">0</p>
+            </div>
+
+        </section>
+
+        <!-- PENCARIAN -->
+        <section class="pencarian">
+
+            <input
+                type="text"
+                id="cari-jadwal"
+                placeholder="Cari mata kuliah, dosen, atau ruangan..."
+            >
+
+        </section>
+
+      <!-- MENU PILIH HARI -->
+<section class="menu-hari">
+    <button class="tombol-hari aktif" data-hari="Semua">Semua</button>
+    <button class="tombol-hari" data-hari="Senin">Senin</button>
+    <button class="tombol-hari" data-hari="Selasa">Selasa</button>
+    <button class="tombol-hari" data-hari="Rabu">Rabu</button>
+    <button class="tombol-hari" data-hari="Kamis">Kamis</button>
+    <button class="tombol-hari" data-hari="Jumat">Jumat</button>
+</section>
+        </section>
+
+        <!-- PAPAN JADWAL -->
+        <section class="papan-jadwal" id="papan-jadwal">
+
+            <div class="kolom-hari" id="senin">
+                <h3>Senin</h3>
+                <div class="isi-jadwal"></div>
+            </div>
+
+            <div class="kolom-hari" id="selasa">
+                <h3>Selasa</h3>
+                <div class="isi-jadwal"></div>
+            </div>
+
+            <div class="kolom-hari" id="rabu">
+                <h3>Rabu</h3>
+                <div class="isi-jadwal"></div>
+            </div>
+
+            <div class="kolom-hari" id="kamis">
+                <h3>Kamis</h3>
+                <div class="isi-jadwal"></div>
+            </div>
+
+            <div class="kolom-hari" id="jumat">
+                <h3>Jumat</h3>
+                <div class="isi-jadwal"></div>
+            </div>
+
+        </section>
+
+        <!-- PESAN JIKA KRS KOSONG -->
+        <div id="jadwal-kosong" hidden>
+            Belum ada mata kuliah yang terdaftar dalam KRS.
+        </div>
+
+        <div id="tidak-ditemukan" hidden>
+            Jadwal yang kamu cari tidak ditemukan.
+        </div>
+
+    </main>
+
+</body>
+</html>
