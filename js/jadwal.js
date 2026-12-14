@@ -225,3 +225,63 @@ document.getElementById("cari-jadwal")
 
 // TAMPILKAN SEMUA JADWAL PERTAMA KALI
 tampilkanJadwal();
+
+(() => {
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.querySelector(".backdrop");
+    const toggle = document.querySelector(".jadwal-menu-toggle");
+    const close = document.querySelector(".sidebar__close");
+    const header = document.querySelector("header");
+    const main = document.querySelector("main");
+    if (!sidebar || !backdrop || !toggle) return;
+
+    let lastFocused = null;
+    const isOpen = () => sidebar.classList.contains("is-open");
+
+    const setOpen = (open, returnFocus = false) => {
+        sidebar.classList.toggle("is-open", open);
+        backdrop.classList.toggle("is-open", open);
+        document.body.classList.toggle("no-scroll", open);
+        if (header) header.inert = open;
+        if (main) main.inert = open;
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+
+        if (open) {
+            lastFocused = document.activeElement;
+            sidebar.querySelector(".nav-link")?.focus();
+        } else if (returnFocus) {
+            (lastFocused ?? toggle).focus();
+        }
+    };
+
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
+    backdrop.addEventListener("click", () => setOpen(false, true));
+    close?.addEventListener("click", () => setOpen(false, true));
+
+    sidebar.addEventListener("keydown", (event) => {
+        if (event.key !== "Tab" || !isOpen()) return;
+
+        const focusables = [...sidebar.querySelectorAll('a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])')];
+        if (!focusables.length) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && isOpen()) setOpen(false, true);
+    });
+
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
+        if (event.matches && isOpen()) setOpen(false);
+    });
+})();
