@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nilai - SIAKAD</title>
+  <meta name="description" content="Sistem Informasi Akademik Mahasiswa: jadwal, KRS, nilai, dan profil.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/global.css">
+  <link rel="stylesheet" href="style/nilai.css">
+  <script src="js/nilai.js" defer></script>
+</head>
+<body class="app page-nilai" data-page="nilai">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi aplikasi">
+    <a class="sidebar__brand" href="index.html" aria-label="Siakad, ke Dashboard">
+      <svg class="brand-mark" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#015C93"/>
+        <path d="M20 10 8 16l12 6 12-6-12-6Z" fill="#FCC101"/>
+        <path d="M12 20v6c0 2.2 3.6 4 8 4s8-1.8 8-4v-6" fill="none" stroke="#FCC101" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Siakad</span>
+    </a>
+
+    <nav class="sidebar__nav" aria-label="Menu utama">
+      <p class="nav-label">Menu</p>
+      <a class="nav-link" href="index.html">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/>
+          <rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-link" href="krs.html">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+          <path d="M8 11h8M8 16h6"/>
+        </svg>
+        <span>KRS</span>
+      </a>
+      <a class="nav-link" href="jadwal.html">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>
+          <path d="M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01"/>
+        </svg>
+        <span>Jadwal</span>
+      </a>
+      <a class="nav-link is-active" href="nilai.html" aria-current="page">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m22 10-10-5L2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+        </svg>
+        <span>Nilai</span>
+      </a>
+      <a class="nav-link" href="profil.html">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.2 19a6 6 0 0 1 11.6 0"/>
+        </svg>
+        <span>Profil</span>
+      </a>
+    </nav>
+
+    <div class="sidebar__footer">
+      <a class="user-mini" href="profil.html">
+        <span class="avatar avatar--sm" aria-hidden="true">AP</span>
+        <span class="user-mini__meta">
+          <span class="user-mini__name">Aurora Putri</span>
+          <span class="user-mini__id">21120120130106</span>
+        </span>
+      </a>
+      <p class="mode-note">Mode demo</p>
+    </div>
+  </aside>
+
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button class="topbar__toggle icon-btn" type="button" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+
+    <form class="search" action="krs.html" method="get" role="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>
+      </svg>
+      <label class="sr-only" for="global-search">Cari mata kuliah</label>
+      <input class="search__input" id="global-search" name="q" type="search" placeholder="Cari mata kuliah..." autocomplete="off">
+    </form>
+
+    <div class="topbar__actions">
+      <details class="notif">
+        <summary class="icon-btn" aria-label="Notifikasi">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+          </svg>
+          <span class="notif__dot" aria-hidden="true"></span>
+        </summary>
+        <div class="notif__panel">
+          <p class="notif__title">Notifikasi</p>
+          <ul class="notif__list">
+            <li class="notif-item">
+              <span class="notif-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>
+                </svg>
+              </span>
+              <span><span class="notif-item__text">KRS semester ganjil dibuka</span><span class="notif-item__time">Hari ini</span></span>
+            </li>
+            <li class="notif-item">
+              <span class="notif-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m22 10-10-5L2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+                </svg>
+              </span>
+              <span><span class="notif-item__text">Nilai Semester 4 telah terbit</span><span class="notif-item__time">2 hari lalu</span></span>
+            </li>
+            <li class="notif-item">
+              <span class="notif-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/>
+                </svg>
+              </span>
+              <span><span class="notif-item__text">Pengingat pembayaran UKT</span><span class="notif-item__time">5 hari lalu</span></span>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <a class="user-chip" href="profil.html">
+        <span class="avatar avatar--sm" aria-hidden="true">AP</span>
+        <span class="user-chip__meta">
+          <span class="user-chip__name">Aurora</span>
+          <span class="user-chip__role">Mahasiswa</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <div class="page">
+      <div class="page-head">
+        <div><h1 class="page-head__title">Nilai &amp; Transkrip</h1><p class="page-head__sub">Data demo fiktif</p></div>
+        <button class="btn btn--secondary nilai-print" type="button">Cetak</button>
+      </div>
+      <div class="nilai-stats"><div class="card"><p class="nilai-stat__label">IPK</p><p class="nilai-stat__value" id="ipk">-</p></div><div class="card"><p class="nilai-stat__label">Total SKS</p><p class="nilai-stat__value" id="sks">-</p></div><div class="card"><p class="nilai-stat__label">Predikat</p><p class="nilai-stat__value" id="predikat">-</p></div></div>
+      <div class="tabs nilai-tabs" role="tablist" aria-label="Pilih semester"><button class="tab is-active" type="button" role="tab" id="tab-0" data-smt="0" aria-controls="panel" aria-selected="true" tabindex="0">Semua</button><button class="tab" type="button" role="tab" id="tab-1" data-smt="1" aria-controls="panel" aria-selected="false" tabindex="-1">Semester 1</button><button class="tab" type="button" role="tab" id="tab-2" data-smt="2" aria-controls="panel" aria-selected="false" tabindex="-1">Semester 2</button><button class="tab" type="button" role="tab" id="tab-3" data-smt="3" aria-controls="panel" aria-selected="false" tabindex="-1">Semester 3</button><button class="tab" type="button" role="tab" id="tab-4" data-smt="4" aria-controls="panel" aria-selected="false" tabindex="-1">Semester 4</button></div>
+      <section class="card" role="tabpanel" id="panel" aria-labelledby="tab-0">
+        <div class="table-wrap"><table class="table">
+          <caption class="sr-only">Daftar nilai</caption>
+          <thead><tr><th scope="col">Semester</th><th scope="col">Kode</th><th scope="col">Mata Kuliah</th><th scope="col" class="table__num">SKS</th><th scope="col">Nilai</th><th scope="col" class="table__num">Bobot</th><th scope="col" class="table__num">Mutu</th></tr></thead>
+          <tbody id="isi"></tbody>
+          <tfoot><tr><th scope="row" colspan="3">Total</th><td class="table__num" id="f-sks"></td><th scope="row" id="f-label"></th><td class="table__num" id="f-indeks"></td><td class="table__num" id="f-mutu"></td></tr></tfoot>
+        </table></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
