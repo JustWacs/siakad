@@ -1,0 +1,14 @@
+.nilai-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); }
+.nilai-stat__label { color: var(--color-muted); font-size: var(--text-xs); }
+.nilai-stat__value { font-size: var(--text-display); line-height: var(--leading-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.nilai-tabs { display: flex; gap: var(--space-2); overflow-x: auto; padding: var(--space-1); margin-bottom: var(--space-4); }
+.nilai-tabs .tab { flex: none; }
+.page-nilai tfoot th, .page-nilai tfoot td { padding: 14px 16px; font-weight: 700; text-align: left; }
+.page-nilai tfoot .table__num { text-align: right; }
+@media (max-width: 767px) { .nilai-stats { grid-template-columns: 1fr; } }
+@media print {
+  .sidebar, .topbar, .backdrop, .skip-link, .nilai-tabs, .nilai-print { display: none; }
+  .page-nilai .main { margin: 0; padding: 0; }
+  .page-nilai .table { font-size: 11px; }
+  .page-nilai .table th, .page-nilai .table td { padding: 4px 6px; }
+}
