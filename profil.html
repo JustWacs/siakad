@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil - SIAKAD</title>
+  <meta name="description" content="Sistem Informasi Akademik Mahasiswa: profil dan data akademik.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/global.css">
+  <link rel="stylesheet" href="style/profil.css">
+  <script src="js/profil.js" defer></script>
+</head>
+<body class="app page-profil" data-page="profil">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi aplikasi">
+    <a class="sidebar__brand" href="index.html" aria-label="Siakad, ke Dashboard">
+      <svg class="brand-mark" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#015C93"/>
+        <path d="M20 10 8 16l12 6 12-6-12-6Z" fill="#FCC101"/>
+        <path d="M12 20v6c0 2.2 3.6 4 8 4s8-1.8 8-4v-6" fill="none" stroke="#FCC101" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Siakad</span>
+    </a>
+
+    <nav class="sidebar__nav" aria-label="Menu utama">
+      <p class="nav-label">Menu</p>
+      <a class="nav-link" href="index.html">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/>
+          <rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-link" href="krs.html">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+          <path d="M8 11h8M8 16h6"/>
+        </svg>
+        <span>KRS</span>
+      </a>
+      <a class="nav-link" href="jadwal.html">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>
+          <path d="M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01"/>
+        </svg>
+        <span>Jadwal</span>
+      </a>
+      <a class="nav-link" href="nilai.html">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m22 10-10-5L2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+        </svg>
+        <span>Nilai</span>
+      </a>
+      <a class="nav-link is-active" href="profil.html" aria-current="page">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.2 19a6 6 0 0 1 11.6 0"/>
+        </svg>
+        <span>Profil</span>
+      </a>
+    </nav>
+
+    <div class="sidebar__footer">
+      <a class="user-mini" href="profil.html">
+        <span class="avatar avatar--sm" aria-hidden="true">AP</span>
+        <span class="user-mini__meta">
+          <span class="user-mini__name">Aurora Putri</span>
+          <span class="user-mini__id">21120120130106</span>
+        </span>
+      </a>
+      <p class="mode-note">Mode demo</p>
+    </div>
+  </aside>
+
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button class="topbar__toggle icon-btn" type="button" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+
+    <form class="search" action="krs.html" method="get" role="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>
+      </svg>
+      <label class="sr-only" for="global-search">Cari mata kuliah</label>
+      <input class="search__input" id="global-search" name="q" type="search" placeholder="Cari mata kuliah..." autocomplete="off">
+    </form>
+
+    <div class="topbar__actions">
+      <details class="notif">
+        <summary class="icon-btn" aria-label="Notifikasi">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+          </svg>
+          <span class="notif__dot" aria-hidden="true"></span>
+        </summary>
+        <div class="notif__panel">
+          <p class="notif__title">Notifikasi</p>
+          <ul class="notif__list">
+            <li class="notif-item">
+              <span class="notif-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>
+                </svg>
+              </span>
+              <span><span class="notif-item__text">KRS semester ganjil dibuka</span><span class="notif-item__time">Hari ini</span></span>
+            </li>
+            <li class="notif-item">
+              <span class="notif-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m22 10-10-5L2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+                </svg>
+              </span>
+              <span><span class="notif-item__text">Nilai Semester 4 telah terbit</span><span class="notif-item__time">2 hari lalu</span></span>
+            </li>
+            <li class="notif-item">
+              <span class="notif-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/>
+                </svg>
+              </span>
+              <span><span class="notif-item__text">Pengingat pembayaran UKT</span><span class="notif-item__time">5 hari lalu</span></span>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <a class="user-chip" href="profil.html">
+        <span class="avatar avatar--sm" aria-hidden="true">AP</span>
+        <span class="user-chip__meta">
+          <span class="user-chip__name">Aurora</span>
+          <span class="user-chip__role">Mahasiswa</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <h1 class="page-head__title">Profil Saya</h1>
+          <p class="page-head__sub">Kelola informasi pribadi dan tinjau ringkasan data akademik</p>
+        </div>
+      </div>
+
+      <div class="profil-layout">
+        <aside class="card profil-identity" aria-label="Kartu identitas mahasiswa">
+          <div class="profil-avatar-wrap">
+            <span class="avatar avatar--lg profil-avatar" id="avatar-initials" aria-hidden="true">AP</span>
+            <img class="profil-avatar-img" id="avatar-preview" alt="Preview foto profil Aurora Putri" hidden>
+          </div>
+
+          <h2 class="profil-identity__name">Aurora Putri</h2>
+          <p class="profil-identity__nim">21120120130106</p>
+          <span class="pill pill--success">Aktif</span>
+
+          <div class="profil-photo-action">
+            <label class="sr-only" for="photo-input">Pilih foto profil (PNG atau JPEG, maksimal 1 MB)</label>
+            <input class="sr-only" id="photo-input" type="file" accept="image/png,image/jpeg">
+            <button class="btn btn--secondary btn--sm" id="btn-change-photo" type="button">Ubah Foto</button>
+            <p class="profil-photo-hint">PNG/JPEG maks. 1 MB (preview sesi)</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <dl class="profil-meta-list">
+            <div class="profil-meta-row">
+              <dt>Program Studi</dt>
+              <dd>Sistem Informasi</dd>
+            </div>
+            <div class="profil-meta-row">
+              <dt>Fakultas</dt>
+              <dd>Ilmu Komputer</dd>
+            </div>
+            <div class="profil-meta-row">
+              <dt>Kelas</dt>
+              <dd>SI-5A</dd>
+            </div>
+            <div class="profil-meta-row">
+              <dt>Angkatan</dt>
+              <dd>2021</dd>
+            </div>
+            <div class="profil-meta-row">
+              <dt>Dosen Wali</dt>
+              <dd>Ari Yuliani, S.Kom., M.Kom.</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section class="card profil-content">
+          <div class="tabs profil-tabs" role="tablist" aria-label="Kategori data profil">
+            <button class="tab is-active" type="button" id="tab-pribadi" role="tab" aria-selected="true" aria-controls="panel-pribadi" tabindex="0">Data Pribadi</button>
+            <button class="tab" type="button" id="tab-akademik" role="tab" aria-selected="false" aria-controls="panel-akademik" tabindex="-1">Data Akademik</button>
+          </div>
+
+          <div id="panel-pribadi" role="tabpanel" aria-labelledby="tab-pribadi">
+            <form class="profil-form" id="profil-form" novalidate>
+              <div class="profil-form-grid">
+                <div class="field">
+                  <label class="field__label" for="input-nama">Nama Lengkap</label>
+                  <input class="input" id="input-nama" name="nama" type="text" value="Aurora Putri" readonly>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="input-nim">NIM</label>
+                  <input class="input" id="input-nim" name="nim" type="text" value="21120120130106" readonly>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="input-email">Email</label>
+                  <input class="input" id="input-email" name="email" type="email" autocomplete="email" aria-describedby="error-email" required>
+                  <p class="field__error" id="error-email" hidden>Format email tidak valid.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="input-telepon">Nomor Telepon</label>
+                  <input class="input" id="input-telepon" name="telepon" type="tel" autocomplete="tel" aria-describedby="error-telepon" required>
+                  <p class="field__error" id="error-telepon" hidden>Nomor telepon harus diawali 08 dan terdiri dari 10-13 digit.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="input-tgl-lahir">Tanggal Lahir</label>
+                  <input class="input" id="input-tgl-lahir" name="tanggalLahir" type="date" aria-describedby="error-tgl-lahir" required>
+                  <p class="field__error" id="error-tgl-lahir" hidden>Tanggal lahir tidak boleh di masa depan.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="input-gender">Jenis Kelamin</label>
+                  <select class="input" id="input-gender" name="jenisKelamin" aria-describedby="error-gender">
+                    <option value="Perempuan">Perempuan</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                  </select>
+                  <p class="field__error" id="error-gender" hidden>Pilih jenis kelamin.</p>
+                </div>
+
+                <div class="field profil-field-full">
+                  <label class="field__label" for="input-alamat">Alamat Domisili</label>
+                  <textarea class="input profil-textarea" id="input-alamat" name="alamat" rows="3" aria-describedby="error-alamat" required></textarea>
+                  <p class="field__error" id="error-alamat" hidden>Alamat wajib diisi minimal 10 karakter.</p>
+                </div>
+              </div>
+
+              <div class="profil-form-actions">
+                <button class="btn btn--primary" id="btn-save-profil" type="submit" disabled>Simpan</button>
+                <button class="btn btn--secondary" id="btn-cancel-profil" type="button" disabled>Batal</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="panel-akademik" role="tabpanel" aria-labelledby="tab-akademik" hidden>
+            <div class="profil-academic-grid">
+              <div class="profil-academic-item">
+                <span class="profil-academic-item__label">Program Studi</span>
+                <span class="profil-academic-item__value">Sistem Informasi</span>
+              </div>
+              <div class="profil-academic-item">
+                <span class="profil-academic-item__label">Fakultas</span>
+                <span class="profil-academic-item__value">Ilmu Komputer</span>
+              </div>
+              <div class="profil-academic-item">
+                <span class="profil-academic-item__label">Kelas</span>
+                <span class="profil-academic-item__value">SI-5A</span>
+              </div>
+              <div class="profil-academic-item">
+                <span class="profil-academic-item__label">Semester Aktif</span>
+                <span class="profil-academic-item__value">5 (2026/2027 Ganjil)</span>
+              </div>
+              <div class="profil-academic-item">
+                <span class="profil-academic-item__label">Angkatan</span>
+                <span class="profil-academic-item__value">2021</span>
+              </div>
+              <div class="profil-academic-item">
+                <span class="profil-academic-item__label">Dosen Wali</span>
+                <span class="profil-academic-item__value">Ari Yuliani, S.Kom., M.Kom.</span>
+              </div>
+              <div class="profil-academic-item">
+                <span class="profil-academic-item__label">Status Mahasiswa</span>
+                <span class="profil-academic-item__value">Aktif</span>
+              </div>
+              <div class="profil-academic-item">
+                <span class="profil-academic-item__label">Total SKS Lulus</span>
+                <span class="profil-academic-item__value">73 SKS</span>
+              </div>
+              <div class="profil-academic-item">
+                <span class="profil-academic-item__label">Indeks Prestasi Kumulatif (IPK)</span>
+                <span class="profil-academic-item__value">3,64</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
