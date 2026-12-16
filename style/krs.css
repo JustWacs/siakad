@@ -1,0 +1,37 @@
+.krs-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-5)}
+.krs-stat{padding:var(--space-5) var(--space-6)}
+.krs-stat__label{color:var(--color-muted);font-size:var(--text-xs);line-height:var(--leading-xs)}
+.krs-stat__value{margin-top:var(--space-1);font-size:var(--text-display);line-height:var(--leading-display);font-weight:700;font-variant-numeric:tabular-nums}
+.krs-filter-chip{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-5);padding:var(--space-3) var(--space-4);color:var(--color-primary-hover);background:var(--color-primary-soft);border:1px solid var(--color-border);border-radius:var(--radius-md);font-size:var(--text-sm)}
+.krs-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--space-6);align-items:start}
+.krs-catalog,.krs-section{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.krs-catalog{gap:var(--space-8)}
+.krs-section__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.krs-section__title{font-size:var(--text-title);line-height:var(--leading-title)}
+.krs-list{display:flex;flex-direction:column;gap:var(--space-3)}
+.krs-course{display:grid;grid-template-columns:44px minmax(180px,1.4fr) repeat(2,minmax(120px,.7fr)) 72px;align-items:center;gap:var(--space-3);min-height:82px;padding:var(--space-3) var(--space-4);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);transition:border-color 160ms var(--ease),box-shadow 160ms var(--ease)}
+.krs-course:hover{border-color:var(--color-border-strong);box-shadow:var(--shadow-hover)}
+.krs-course.is-selected{border-color:var(--color-primary);background:#fbfdff}
+.krs-course__check{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radius-md);background:var(--color-bg)}
+.krs-course__check input{width:20px;height:20px;accent-color:var(--color-primary)}
+.krs-course__name,.krs-course__meta,.krs-course__lecturer{min-width:0}
+.krs-course__code{display:block;margin-bottom:2px;color:var(--color-primary);font-size:var(--text-xs);line-height:var(--leading-xs);font-weight:700;letter-spacing:.02em}
+.krs-course__title{display:-webkit-box;overflow:hidden;font-size:var(--text-base);line-height:var(--leading-base);font-weight:600;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.krs-course__meta{display:flex;flex-direction:column;gap:2px;color:var(--color-muted);font-size:var(--text-sm);line-height:var(--leading-sm)}
+.krs-course__lecturer{overflow:hidden;color:var(--color-muted);font-size:var(--text-sm);line-height:var(--leading-sm);text-overflow:ellipsis}
+.krs-summary{position:sticky;top:calc(var(--topbar-h) + var(--space-6))}
+.krs-summary .card__head{margin-bottom:var(--space-3)}
+.progress{width:100%;height:8px;overflow:hidden;background:var(--color-border);border-radius:var(--radius-pill)}
+.progress__bar{display:block;width:0;height:100%;background:var(--color-primary);border-radius:var(--radius-pill);transition:width 180ms var(--ease)}
+.krs-selected{display:flex;flex-direction:column;max-height:280px;margin:var(--space-5) 0 var(--space-4);overflow-y:auto}
+.krs-selected__item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-2);min-height:44px;padding:var(--space-2) 0;border-bottom:1px solid var(--color-border)}
+.krs-selected__item:last-child{border-bottom:0}
+.krs-selected__name{overflow:hidden;font-size:var(--text-sm);line-height:18px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.krs-selected__remove{display:grid;place-items:center;width:44px;height:44px;color:var(--color-danger);border-radius:var(--radius-md)}
+.krs-selected__remove:hover{background:var(--color-danger-soft)}
+.krs-summary__total{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding-top:var(--space-3);border-top:1px solid var(--color-border);font-size:var(--text-base)}
+.krs-summary__total strong{font-size:var(--text-lg);font-variant-numeric:tabular-nums}
+.krs-actions{display:grid;gap:var(--space-2);margin-top:var(--space-3)}
+.krs-saved{margin-top:var(--space-3);color:var(--color-muted);font-size:var(--text-xs);line-height:var(--leading-xs);text-align:center}
+@media(max-width:1023.98px){.krs-layout{grid-template-columns:1fr}.krs-summary{position:static}}
+@media(max-width:767.98px){.krs-stats{grid-template-columns:1fr}.krs-filter-chip{align-items:flex-start}.krs-course{grid-template-columns:44px minmax(0,1fr) 72px;align-items:start}.krs-course__meta,.krs-course__lecturer{grid-column:2/4}.krs-course__meta{display:grid;grid-template-columns:1fr 1fr}}
